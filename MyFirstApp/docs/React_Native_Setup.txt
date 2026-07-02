@@ -1,0 +1,202 @@
+===========================================================
+                REACT NATIVE SETUP GUIDE
+===========================================================
+
+Prerequisites
+-------------
+[ ] Node.js (LTS)
+[ ] Android Studio
+[ ] Android SDK
+[ ] Java (JDK)
+[ ] Android Device / Emulator
+
+-----------------------------------------------------------
+Step 1 - Verify Installations
+-----------------------------------------------------------
+
+node -v
+npm -v
+java -version
+adb --version
+
+Expected:
+✓ Node installed
+✓ npm installed
+✓ Java installed
+✓ adb working
+
+-----------------------------------------------------------
+Step 2 - Android SDK
+-----------------------------------------------------------
+
+SDK Location
+
+C:\Users\LIGUIT\AppData\Local\Android\Sdk
+
+Create User Variable
+
+ANDROID_HOME
+
+Value
+
+C:\Users\LIGUIT\AppData\Local\Android\Sdk
+
+-----------------------------------------------------------
+Step 3 - PATH
+-----------------------------------------------------------
+
+Add these
+
+%ANDROID_HOME%\platform-tools
+
+%ANDROID_HOME%\emulator
+
+%ANDROID_HOME%\cmdline-tools\latest\bin
+
+Restart terminal afterwards.
+
+Verify
+
+adb --version
+
+-----------------------------------------------------------
+Step 4 - Connect Android Device
+-----------------------------------------------------------
+
+Option A - USB
+
+Enable
+    ✓ Developer Options
+    ✓ USB Debugging
+
+adb devices
+
+Expected
+
+device
+
+-----------------------------------------------------------
+
+Option B - Wireless (Android 11+)
+
+Enable
+    ✓ Wireless Debugging
+
+Pair device
+
+adb devices
+
+Expected
+
+192.xxx.xxx.xxx:xxxxx     device
+
+(Current setup ✔)
+
+-----------------------------------------------------------
+Step 5 - Create Project
+-----------------------------------------------------------
+
+cd C:\Users\LIGUIT\Documents
+
+Create project
+
+npx @react-native-community/cli init MyFirstApp
+
+*If deprecated, use the command recommended by
+the latest React Native docs.
+
+-----------------------------------------------------------
+Step 6 - Enter Project
+-----------------------------------------------------------
+
+cd MyFirstApp
+
+-----------------------------------------------------------
+Step 7 - Start Metro
+-----------------------------------------------------------
+
+Terminal #1
+
+npm start
+
+Leave this running.
+
+-----------------------------------------------------------
+Step 8 - Run Android
+-----------------------------------------------------------
+
+Terminal #2
+
+npx react-native run-android
+
+React Native will
+
+✓ Build APK
+✓ Install APK
+✓ Launch App
+
+-----------------------------------------------------------
+Daily Workflow
+-----------------------------------------------------------
+
+Connect Device
+
+↓
+
+adb devices
+
+↓
+
+npm start
+
+↓
+
+npx react-native run-android
+
+↓
+
+Edit App.tsx
+
+↓
+
+Save
+
+↓
+
+Fast Refresh
+
+-----------------------------------------------------------
+Troubleshooting
+-----------------------------------------------------------
+
+Device not detected
+
+adb kill-server
+adb start-server
+adb devices
+
+Check
+
+✓ USB Debugging
+✓ Wireless Debugging
+✓ Same Wi-Fi
+✓ RSA Prompt Accepted
+
+-----------------------------------------------------------
+Current Progress
+-----------------------------------------------------------
+
+✓ Java Installed
+✓ Android Studio Installed
+✓ Android SDK Configured
+✓ Environment Variables Configured
+✓ adb Working
+✓ Android Device Connected (Wireless)
+
+Next
+
+□ Verify Node.js
+□ Create First React Native Project
+□ Run Application
+
+===========================================================
